@@ -83,7 +83,7 @@ if [ -f "$LIVE_FILE" ]; then MODE="live"; else MODE="dry"; fi
 # Verify these are still valid model IDs (`claude --model list` or the docs)
 # before relying on them — they will drift over time.
 case "$TASK" in
-  entry) POLICY="$BOT_DIR/policy.md";      MODEL="claude-opus-4-8" ;;
+  entry) POLICY="$BOT_DIR/policy.md";      MODEL="claude-opus-5" ;;
   exit)  POLICY="$BOT_DIR/exit-policy.md"; MODEL="claude-haiku-4-5-20251001" ;;
   *) echo "[$STAMP] unknown task '$TASK'" >> "$DAYLOG"; exit 1 ;;
 esac
