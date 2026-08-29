@@ -17,11 +17,15 @@
 
 1. Install Claude Code locally if you haven't:
    `npm install -g @anthropic-ai/claude-code` (or see docs.claude.com).
-2. `cd` into this repo folder and run `claude` once, interactively.
-3. Approve the project-scoped MCP server when prompted (reads `.mcp.json`).
-4. Run `/mcp`, select `robinhood-trading` → **Authenticate**, and complete the
+2. Install GNU coreutils: `brew install coreutils`. `bot/run.sh` uses its
+   `timeout` binary to hard-kill a stuck `claude -p` after 300s. Without it the
+   bot still runs, but uncapped, and logs `WARN: no timeout binary found` — a
+   poor failure mode for an unattended, scheduled, real-money job.
+3. `cd` into this repo folder and run `claude` once, interactively.
+4. Approve the project-scoped MCP server when prompted (reads `.mcp.json`).
+5. Run `/mcp`, select `robinhood-trading` → **Authenticate**, and complete the
    Robinhood OAuth flow in your browser.
-5. Verify anytime with `claude mcp list` — it should show `robinhood-trading`
+6. Verify anytime with `claude mcp list` — it should show `robinhood-trading`
    as connected, not "Needs authentication".
 
 ## 3. Get your account number
