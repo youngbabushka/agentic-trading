@@ -1,0 +1,10 @@
+.DS_Store
+.claude/settings.local.json
+
+# Secret: real Agentic account number (see bot/account.env.example)
+bot/account.env
+
+# Runtime flags and logs
+bot/LIVE
+bot/STOP
+bot/logs/
